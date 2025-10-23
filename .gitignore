@@ -1,0 +1,10 @@
+# Secrets and local overrides
+.secrets
+.secrets.*
+# Backups
+.bashrc.backup.*
+# OS/editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

@@ -1,0 +1,32 @@
+name: Shell Lint
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '**.sh'
+      - 'Makefile'
+      - '.github/workflows/lint.yml'
+  pull_request:
+    paths:
+      - '**.sh'
+      - 'Makefile'
+      - '.github/workflows/lint.yml'
+
+jobs:
+  shellcheck:
+    name: Run ShellCheck Linter
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install ShellCheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
+
+      - name: Run ShellCheck
+        run: |
+          set -euo pipefail
+          SH_SOURCES=$(printf "%s\n" install.sh update.sh scripts/setup_mod_bash.sh .bashrc.d/*.sh | tr '\n' ' ')
+          echo "Linting: $SH_SOURCES"
+          shellcheck -x $SH_SOURCES
